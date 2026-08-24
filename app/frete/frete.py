@@ -1,16 +1,14 @@
-def classificar_frete(peso_kg: float, regiao: str, premium: bool) -> str: 
+def classificar_frete(peso_kg: float, regiao: str, premium: bool) -> str:
     if peso_kg <= 0:
         return "invalido"
 
-    regiao_limpa = regiao.strip().lower()
-
-    if regiao_limpa not in {"local", "estadual", "nacional"}:
+    if regiao not in ["local", "estadual", "nacional"]:
         return "regiao invalida"
 
-    if premium:
+    if premium and regiao == "local":
         return "frete gratis"
 
-    if regiao_limpa == "local":
+    if peso_kg <= 3 and regiao == "local":
         return "frete reduzido"
 
     return "frete padrao"
